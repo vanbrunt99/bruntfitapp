@@ -1,0 +1,12 @@
+BRUNTFIT APP v2.0 — CÓMO PUBLICAR LA ACTUALIZACIÓN (GitHub Pages)
+
+1. Entra a github.com/vanbrunt99/bruntfit
+2. Add file → Upload files
+3. Arrastra TODOS estos archivos (reemplazan los anteriores):
+   index.html · sw.js · manifest.webmanifest · icon-192.png · icon-512.png · icon-maskable.png · apple-touch-icon.png
+4. Commit changes. En 1–2 minutos queda publicada en https://vanbrunt99.github.io/bruntfit/
+
+Tus clientes NO tienen que hacer nada: la próxima vez que abran la app (con internet) se actualiza sola
+y conservan todo su progreso. Les aparece un aviso “BruntFit se actualizó ✨”.
+
+Para futuras actualizaciones: repite los pasos 2–4 con el index.html nuevo.
