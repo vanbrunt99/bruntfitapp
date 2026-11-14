@@ -1,5 +1,5 @@
 // BruntFit App — service worker: la app funciona sin internet y se actualiza sola al abrirla con conexión.
-const CACHE='bruntfit-v2.0';
+const CACHE='bruntfit-v3.1';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{})); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='bf-share').map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
