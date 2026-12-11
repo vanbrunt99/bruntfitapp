@@ -1,11 +1,11 @@
-// BruntFit App — service worker: la app funciona sin internet y se actualiza sola al abrirla con conexión.
-const CACHE='bruntfit-v3.2';
+// Van Brunt's — service worker: la app funciona sin internet y se actualiza sola al abrirla con conexión.
+const CACHE='vanbrunts-v4.0';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{})); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='bf-share').map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{
   const req=e.request, url=new URL(req.url);
-  // Recibir un PDF compartido desde otra app (Android: Compartir → BruntFit)
+  // Recibir un PDF compartido desde otra app (Android: Compartir → Van Brunt's)
   if(req.method==='POST'&&url.pathname.endsWith('/compartir')){
     e.respondWith((async()=>{ try{ const fd=await req.formData(); const f=fd.get('file')||fd.getAll('file')[0];
       if(f&&f.size){ const c=await caches.open('bf-share'); await c.put(new URL('shared-file',self.registration.scope).href,new Response(f,{headers:{'Content-Type':f.type||'application/pdf','X-Name':encodeURIComponent(f.name||'rutina.pdf')}})); } }catch(err){}
